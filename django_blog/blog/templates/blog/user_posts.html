@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <h3 class="mb-3">Posts by {{ post_user.username }}</h3>
+    {% for post in posts %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="card-title">
+                    <a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a>
+                </h2>
+                <p class="text-muted">{{ post.date_posted|date:"F d, Y" }}</p>
+                <p class="card-text">{{ post.content|truncatewords:30 }}</p>
+                <a href="{% url 'post-detail' post.pk %}" class="btn btn-primary btn-sm">Read More</a>
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-center">
+        {% if posts.has_previous %}
+            <a href="?page={{ posts.previous_page_number }}" class="btn btn-outline-secondary mr-2">Previous</a>
+        {% endif %}
+        <span class="btn btn-outline-dark disabled">Page {{ posts.number }} of {{ posts.paginator.num_pages }}</span>
+        {% if posts.has_next %}
+            <a href="?page={{ posts.next_page_number }}" class="btn btn-outline-secondary ml-2">Next</a>
+        {% endif %}
+    </div>
+{% endblock %}

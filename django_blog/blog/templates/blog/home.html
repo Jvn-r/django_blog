@@ -1,0 +1,74 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+
+    {% if user.is_authenticated %}
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-muted mb-0">
+                Welcome back, {{ user.username }}
+            </h5>
+            <a href="{% url 'post-create' %}" class="btn btn-primary">
+                + New Post
+            </a>
+        </div>
+    {% else %}
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <span>Join the blog to create your own posts.</span>
+            <div>
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm me-2">
+                    Login
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">
+                    Register
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+    {% for post in posts %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="card-title">
+                    <a href="{% url 'post-detail' post.pk %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                <p class="text-muted">
+                    By 
+                    <a href="{% url 'user-posts' post.author.username %}">
+                        {{ post.author.username }}
+                    </a>
+                    on {{ post.date_posted|date:"F d, Y" }}
+                </p>
+
+                <p class="card-text">
+                    {{ post.content|truncatewords:30 }}
+                </p>
+
+                <a href="{% url 'post-detail' post.pk %}" class="btn btn-primary btn-sm">
+                    Read More
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-center align-items-center gap-2">
+        {% if posts.has_previous %}
+            <a href="?page={{ posts.previous_page_number }}" class="btn btn-outline-secondary">
+                Previous
+            </a>
+        {% endif %}
+
+        <span class="btn btn-outline-dark disabled">
+            Page {{ posts.number }} of {{ posts.paginator.num_pages }}
+        </span>
+
+        {% if posts.has_next %}
+            <a href="?page={{ posts.next_page_number }}" class="btn btn-outline-secondary">
+                Next
+            </a>
+        {% endif %}
+    </div>
+
+{% endblock %}

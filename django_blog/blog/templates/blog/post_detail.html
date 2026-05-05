@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="card-title">{{ post.title }}</h2>
+            <p class="text-muted">
+                By <a href="{% url 'user-posts' post.author.username %}">{{ post.author.username }}</a>
+                on {{ post.date_posted|date:"F d, Y" }}
+            </p>
+            <p class="card-text">{{ post.content }}</p>
+            {% if user == post.author %}
+                <a href="{% url 'post-update' post.pk %}" class="btn btn-secondary btn-sm">Edit</a>
+                <a href="{% url 'post-delete' post.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
